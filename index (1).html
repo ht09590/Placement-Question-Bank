@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The DSE Interview Bank</title>
+<meta name="claude:search" content="A searchable interview question bank and practice handbook for Delhi School of Economics students preparing for campus placements in credit, data, risk and consulting roles. Thousands of past-year questions sorted by topic and company, worked answers in plain business language, case frameworks, guesstimates, puzzles, SQL drills, flashcards and a timed drill. Each question opens in ChatGPT or Claude with a coaching prompt attached.">
+<style>
+:root{
+  --paper:#fbfaf7; --paper2:#f3f1ec; --rule:#d9d5cc; --rule2:#c2bcb0;
+  --ink:#1c1a17; --ink2:#4a453d; --ink3:#78716a;
+  --blue:#17457a; --blue2:#2e6aa8; --red:#9c3b2e; --olive:#55682f;
+  --body:"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --ui:ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+:root[data-theme="dark"]{
+  --paper:#15171a; --paper2:#1d2024; --rule:#30343a; --rule2:#434950;
+  --ink:#e9e6e0; --ink2:#b4afa6; --ink3:#857f76;
+  --blue:#7fb0e2; --blue2:#9cc4ee; --red:#e09080; --olive:#a3bd72;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#15171a; --paper2:#1d2024; --rule:#30343a; --rule2:#434950;
+  --ink:#e9e6e0; --ink2:#b4afa6; --ink3:#857f76;
+  --blue:#7fb0e2; --blue2:#9cc4ee; --red:#e09080; --olive:#a3bd72;
+}}
+@media (prefers-reduced-motion:reduce){*, *::before, *::after{animation:none!important; transition:none!important}}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body);
+ font-size:17px; line-height:1.6; padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+a{color:var(--blue); text-underline-offset:2px}.wrap{max-width:880px; margin:0 auto; padding:0 20px}.rail{border-bottom:1px solid var(--rule)}
+</style>
+</head><body>
+
+<header class="rail"><div class="wrap">
+  <div class="masthead">
+    <div>
+      <h1>The DSE Interview&nbsp;Bank</h1>
+      <p class="byline">Compiled by Abhinav Alok and Hardik Tomar</p>
+    </div>
+    <button class="themebtn" id="theme" aria-label="Switch between light and dark"></button>
+  </div>
+  <div class="navwrap"><button class="navmore l" id="navless" aria-label="Scroll tabs left">&lsaquo; </button><nav id="nav"></nav><button class="navmore r" id="navmore" aria-label="Scroll tabs right">&rsaquo; </button></div>
+</div></header>
+
+<div class="wrap">
+<section id="s-bank" class="on"></section>
+<section id="s-drill"></section>
+<section id="s-answers"></section>
+<section id="s-cases"></section>
+<section id="s-guess"></section>
+<section id="s-puzzles"></section>
+<section id="s-sql"></section>
+<section id="s-behav"></section>
+<section id="s-cards"></section>
+<section id="s-prompts"></section>
+<section id="s-co"></section>
+<section id="s-cv"></section>
+<section id="s-prog"></section>
+</div>
+
+<footer class="rail"><div class="wrap">
+ <p>Compiled by Abhinav Alok and Hardik Tomar. Built from interview transcripts written up by DSE
+ students after their own interviews; if you sit one, write it up the same day and send it on.
+ The bank is only as good as the people who keep feeding it.</p>
+</div></footer>
+
+<style>
+header{position:sticky; top:0; z-index:40; background:var(--paper)}.masthead{display:flex; justify-content:space-between; align-items:flex-end; gap:14px; padding:16px 0 10px}.masthead > div{flex:1; min-width:0}
+h1{font-size:23px; margin:0; font-weight:600; letter-spacing:-.01em; line-height:1.15}.byline{margin:3px 0 0; font-family:var(--ui); font-size:11.5px; color:var(--ink3); max-width:52ch; line-height:1.4}.tally{margin:0; font-family:var(--mono); font-size:11px; color:var(--ink3);
+ white-space:nowrap; font-variant-numeric:tabular-nums}.navwrap{position:relative; border-top:1px solid var(--rule)}.navwrap::before, .navwrap::after{content:""; position:absolute; top:0; bottom:0; width:52px;
+  pointer-events:none; opacity:0; transition:opacity .15s; z-index:1}.navwrap::before{left:0; background:linear-gradient(to left, transparent, var(--paper) 60%)}.navwrap::after{right:0; background:linear-gradient(to right, transparent, var(--paper) 60%)}.navwrap.more-l::before{opacity:1}.navwrap.more-r::after{opacity:1}.navmore{position:absolute; top:50%; transform:translateY(-50%); z-index:2;
+  background:none; border:0; cursor:pointer; font:400 1.5rem/1 var(--sans); color:var(--dim);
+  padding:0 5px; opacity:0; pointer-events:none; transition:opacity .15s}.navmore.l{left:-6px}.navmore.r{right:-5px}.navwrap.more-l .navmore.l{opacity:1; pointer-events:auto}.navwrap.more-r .navmore.r{opacity:1; pointer-events:auto}.navmore:hover{color:var(--ink)}
+nav{display:flex; gap:0; overflow-x:auto; scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto; background:none; border:0; border-bottom:2px solid transparent;
+ color:var(--ink2); font-family:var(--ui); font-size:13px; padding:9px 13px 7px; cursor:pointer; white-space:nowrap}
+nav button:first-child{padding-left:0}
+nav button.on{color:var(--ink); border-bottom-color:var(--blue); font-weight:600}
+nav button:hover{color:var(--ink)}
+section{display:none; padding:26px 0 56px}
+section.on{display:block}
+h2{font-size:30px; margin:0 0 8px; font-weight:600; letter-spacing:-.015em; line-height:1.1}
+h3{font-size:19px; margin:30px 0 8px; font-weight:600}.standfirst{font-size:17px; color:var(--ink2); margin:0 0 24px; max-width:62ch; line-height:1.55}.standfirst b{color:var(--ink)}
+footer{border-top:1px solid var(--rule); border-bottom:0; margin-top:20px}
+footer p{font-family:var(--ui); font-size:12px; color:var(--ink3); max-width:60ch; padding:18px 0 26px; margin:0; line-height:1.6}.ctl{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; padding-bottom:16px; border-bottom:1px solid var(--rule)}
+select, input[type=search]{background:var(--paper); color:var(--ink); border:1px solid var(--rule2);
+ border-radius:2px; padding:7px 9px; font-family:var(--ui); font-size:13px; outline:none; max-width:100%}
+select:focus, input:focus{border-color:var(--blue)}
+input[type=search]{flex:1; min-width:200px}.btn{background:var(--ink); color:var(--paper); border:0; border-radius:2px; padding:8px 15px;
+ font-family:var(--ui); font-weight:600; font-size:13px; cursor:pointer; text-decoration:none; display:inline-block}.btn.ghost{background:none; color:var(--ink2); border:1px solid var(--rule2); font-weight:400}.btn.ghost:hover{color:var(--ink); border-color:var(--ink3)}.item{border-bottom:1px solid var(--rule); padding:16px 0}.item:last-child{border-bottom:0}.item > p.qt{margin:0 0 6px; font-size:17.5px; line-height:1.45}.sig{font-family:var(--ui); font-size:11.5px; color:var(--ink3); display:flex; flex-wrap:wrap;
+ gap:4px 9px; align-items:baseline}.sig .hot{color:var(--red); font-weight:600}.sig .tp{color:var(--blue)}.acts{font-family:var(--ui); font-size:11.5px; display:inline-flex; gap:11px; margin-left:auto}.acts a, .acts button{color:var(--blue); background:none; border:0; padding:0; cursor:pointer;
+ font:inherit; text-decoration:underline; text-underline-offset:2px}.acts a:hover, .acts button:hover{color:var(--red)}
+
+details{border-bottom:1px solid var(--rule)}
+details summary{cursor:pointer; list-style:none; padding:14px 0 14px 22px; position:relative;
+ font-size:17.5px; line-height:1.45}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"›"; position:absolute; left:4px; top:13px; color:var(--rule2);
+ font-size:19px; line-height:1.4}
+details[open] summary::before{content:"⌄"; top:10px}
+details summary:hover{color:var(--blue)}
+details .body{padding:0 0 22px 22px; max-width:70ch}.body p{margin:0 0 13px}.rin{font-weight:600}.rin.b{color:var(--blue)}.rin.r{color:var(--red)}.lede{font-size:18.5px; line-height:1.5; border-left:2px solid var(--blue); padding-left:14px; margin:0 0 16px}.own{background:var(--paper2); padding:12px 14px; margin:0 0 13px; font-size:16px}.hook{color:var(--blue); font-style:italic}.caution{border-left:2px solid var(--red); padding-left:14px; font-size:16px}
+ol.steps{margin:0 0 14px; padding-left:22px}
+ol.steps li{margin:0 0 9px; padding-left:3px}
+ul.plain{margin:0 0 13px; padding-left:20px}
+ul.plain li{margin:0 0 5px}
+pre{background:var(--paper2); border:1px solid var(--rule); padding:13px; overflow-x:auto;
+  white-space:pre-wrap; overflow-wrap:anywhere;
+ font-family:var(--mono); font-size:12.5px; line-height:1.55; margin:0 0 13px; white-space:pre}
+code{font-family:var(--mono); font-size:.88em; background:var(--paper2); padding:1px 4px}
+table{border-collapse:collapse; width:100%; font-size:15px; margin:0 0 18px}
+th, td{text-align:left; padding:7px 10px 7px 0; border-bottom:1px solid var(--rule); vertical-align:top}
+th{font-family:var(--ui); font-size:11.5px; color:var(--ink3); font-weight:600}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}.muted{color:var(--ink3); font-family:var(--ui); font-size:12.5px}.count{font-family:var(--ui); font-size:12.5px; color:var(--ink3); margin:0 0 12px; font-variant-numeric:tabular-nums}.more{text-align:center; padding:22px 0 0}.empty{color:var(--ink3); padding:34px 0; text-align:center; font-family:var(--ui); font-size:14px}.hr{border:0; border-top:1px solid var(--rule2); margin:34px 0 0}.themebtn{background:none; border:1px solid var(--rule2); border-radius:2px; width:30px; height:30px;
+ cursor:pointer; color:var(--ink2); display:inline-flex; align-items:center; justify-content:center; padding:0}.themebtn:hover{color:var(--ink); border-color:var(--ink3)}.themebtn svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.6;
+ stroke-linecap:round; stroke-linejoin:round}
+
+/* breakdown tree, FMS-casebook style */.tree{font-family:var(--ui); font-size:12.5px; margin:4px 0 18px; overflow-x:auto; padding-bottom:4px}.tree ul{list-style:none; margin:0; padding:0 0 0 20px; position:relative}.tree > ul{padding-left:0}.tree li{position:relative; padding:3px 0 3px 0; margin:0}.tree ul ul > li::before{content:""; position:absolute; left:-12px; top:0; bottom:50%;
+ border-left:1px solid var(--rule2); border-bottom:1px solid var(--rule2); width:10px}.tree ul ul > li:last-child::after{content:""; position:absolute; left:-12px; top:calc(50% + 1px);
+ bottom:0; border-left:1px solid var(--paper)}.node{display:inline-block; border:1px solid var(--rule2); padding:4px 10px; background:var(--paper);
+ line-height:1.35}.node.root{border-color:var(--blue); color:var(--blue); font-weight:600}.node.has{cursor:pointer}.node.has::after{content:" −"; color:var(--ink3)}.node.has.shut::after{content:" +"; color:var(--blue)}.node.leaf{border-style:dotted; color:var(--ink2)}
+li.shut > ul{display:none}
+
+/* live calculator */.note{border-left:2px solid var(--rule); padding:.1rem 0 .1rem .85rem; margin:1rem 0;
+  font-size:.86rem; color:var(--dim)}.note b{color:var(--ink)}.byline .mlink{color:var(--blue); text-decoration:none; border-bottom:1px solid var(--rule2)}.byline .mlink:hover{border-bottom-color:var(--blue)}.resource{border-left:2px solid var(--blue); padding:.35rem 0 .35rem .85rem; margin:1.1rem 0}.resource a{font-weight:600; color:var(--blue); text-decoration:none; border-bottom:1px solid var(--blue)}.resource a:hover{background:var(--hl)}
+ol.gfg{columns:2; column-gap:34px; list-style:decimal; padding-left:1.4rem; margin:.5rem 0 1rem;
+  font-size:.9rem; color:var(--ink2)}
+ol.gfg li{break-inside:avoid; padding:2px 0}
+ol.gfg label{cursor:pointer; display:inline}
+ol.gfg input{margin-right:6px; accent-color:var(--blue)}
+ol.gfg input:checked + *, ol.gfg label:has(input:checked){color:var(--ink3); text-decoration:line-through}
+@media(max-width:700px){ol.gfg{columns:1}}ul.pts{margin:0 0 13px;padding-left:0;list-style:none}
+ul.pts>li{position:relative;padding:0 0 9px 16px;line-height:1.52}
+ul.pts>li::before{content:"";position:absolute;left:2px;top:.62em;width:4px;height:4px;
+  background:var(--rule2);border-radius:50%}
+ul.pts>li>b{font-weight:600;color:var(--ink)}
+.howto{margin:.6rem 0; color:var(--ink2); font-size:.95rem}.caution2{border-left:2px solid var(--rule2); padding:.1rem 0 .1rem .85rem; margin:.9rem 0 1.4rem;
+  font-size:.86rem; color:var(--dim)}.pblock{margin:0 0 1.3rem}.ses{font-size:.86rem; color:var(--dim); margin:.4rem 0 1rem}.check{display:flex; flex-wrap:wrap; gap:4px 18px; align-items:baseline; margin:14px 0 2px;
+  font-size:.82rem; color:var(--dim)}.check b{font-weight:600; color:var(--ink2); font-size:.82rem; width:100%}.check span::before{content:"\2610  "; color:var(--rule2)}.nudge{border-left:2px solid var(--blue); padding:.45rem 0 .45rem .85rem; margin:.9rem 0; color:var(--ink2)}.followon{font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; color:var(--blue); margin:.9rem 0 -.4rem}.sesend{border-top:1px solid var(--rule2); border-bottom:1px solid var(--rule2); padding:1.1rem 0; margin:.8rem 0}.prac{width:100%; border-collapse:collapse; font-size:.88rem; margin:6px 0 10px}.prac th{text-align:left; font-weight:600; border-bottom:1px solid var(--rule2); padding:6px 10px 6px 0}.prac td{border-bottom:1px solid var(--rule); padding:7px 10px 7px 0; vertical-align:top; color:var(--ink2)}.prac td:first-child{color:var(--ink); width:38%}.prac td.nw{white-space:nowrap; color:var(--blue); width:1%}
+#toast{position:fixed; left:50%; bottom:0; transform:translate(-50%, 120%); max-width:34rem;
+  margin:0 1rem 1.25rem; padding:.7rem .95rem; background:var(--ink); color:var(--paper);
+  font-size:.82rem; line-height:1.45; z-index:90; opacity:0; transition:transform .18s, opacity .18s; pointer-events:none}
+#toast.on{transform:translate(-50%, 0); opacity:1}.ansblock{border-left:2px solid var(--rule2); padding:2px 0 2px 14px; margin:10px 0 2px}.ansopen{background:none; border:0; padding:0; cursor:pointer; color:var(--blue); font:inherit;
+ font-family:var(--ui); font-size:11.5px; text-decoration:underline; text-underline-offset:2px}.drillq{font-size:23px; line-height:1.35; margin:4px 0 18px; max-width:30ch}.clock{display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin:0 0 18px;
+ padding:14px 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}.clock b{font-family:var(--mono); font-size:30px; font-variant-numeric:tabular-nums; font-weight:400; min-width:2.2ch}.clock.over b{color:var(--red)}.mark{display:flex; gap:18px; flex-wrap:wrap; font-family:var(--ui); font-size:13.5px; margin-top:20px}.mark button{background:none; border:0; padding:0; cursor:pointer; font:inherit;
+ color:var(--ink2); text-decoration:underline; text-underline-offset:3px}.mark button:hover{color:var(--ink)}.mark button.g:hover{color:var(--olive)}.mark button.b:hover{color:var(--red)}
+
+
+@media(max-width:620px){
+ body{font-size:16px}
+ h2{font-size:25px} h1{font-size:20px}.masthead{display:block}.tally{margin-top:7px}.drillq{font-size:20px}
+ details .body{padding-left:0} details summary{padding-left:18px}
+ details summary::before{left:0}
+}
+</style>
+
+<script>
+/* The prompt is written for the kind of question being asked. A behavioural
+   question has no business asking for a banking example, and a puzzle has no
+   business asking for a definition. */
+/* which prompt a question gets, from its topic */
+const PROMPT_KEY = t =>
+   /behav|hr|cv|project/i.test(t)                      ? 'behav'
+ : /guess/i.test(t)                                    ? 'guess'
+ : /puzzle/i.test(t)                                   ? 'puzzle'
+ : /case/i.test(t)                                     ? 'case'
+ : /sql|tool/i.test(t)                                 ? 'sql'
+ : /econometric|statistic|probability|math/i.test(t)   ? 'stats'
+ : /macro|micro|finance|valuation|card|credit|risk|machine learning|data science/i.test(t) ? 'domain'
+ :                                                       'general';
+const PROMPT_FOR = t => C.short[PROMPT_KEY(t)] || C.short.general;
+
+/* Clipboard, with a fallback for frames where the async API is blocked. */
+function copyText(t){
+  try{ if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t); }catch(e){}
+  return new Promise((res, rej)=>{
+    try{
+      const ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly', '');
+      ta.style.cssText='position:fixed; top:-1000px; left:0; opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+      const ok=document.execCommand('copy'); document.body.removeChild(ta);
+      ok?res():rej(new Error('execCommand'));
+    }catch(e){ rej(e); }
+  });
+}
+let toastT=null;
+function toast(msg){
+  let el=document.getElementById('toast');
+  if(!el){ el=document.createElement('div'); el.id='toast'; document.body.appendChild(el); }
+  el.textContent=msg; el.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'), 4200);
+}
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp; ', '<':'&lt; ', '>':'&gt; ', '"':'&quot; '}[c]));
+/* One action: put the coaching prompt and the question on the clipboard, ready
+   to paste into whichever assistant you use. */
+function acts(q, topic){
+  return '<span class="acts"><button class="cp" data-q="'+esc(q)+'" data-t="'+esc(topic||'')+'">'
+   + 'copy prompt + question</button></span>';
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('.cp'); if(!b) return;
+  const t = PROMPT_FOR(b.dataset.t||'') + '\n\nQuestion: ' + b.dataset.q;
+  const done = ok => { const o='copy prompt + question';
+    b.textContent = ok?'copied, paste into ChatGPT':'select and copy below';
+    if(!ok) toast('Could not reach the clipboard here. Open the standalone copy of the page, or select the question and copy it by hand.');
+    setTimeout(()=>b.textContent=o, 2400); };
+  copyText(t).then(()=>done(true), ()=>done(false));
+});
+
+/* ---- theme ---- */
+const MOON='<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2 12h2M20 12h2M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg>';
+function applyTheme(t){
+  if(t==='dark'||t==='light') document.documentElement.setAttribute('data-theme', t);
+  else document.documentElement.removeAttribute('data-theme');
+  const dark = t==='dark' || (t!=='light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const b=document.getElementById('theme'); if(b) b.innerHTML = dark?SUN:MOON;
+}
+let theme=null;
+try{theme=localStorage.getItem('dsebank_theme'); }catch(e){}
+applyTheme(theme);
+document.getElementById('theme').onclick=()=>{
+  const dark = theme==='dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  theme = dark?'light':'dark';
+  try{localStorage.setItem('dsebank_theme', theme); }catch(e){}
+  applyTheme(theme);
+};
+
+/* ---- breakdown tree ---- */
+function nodeHtml(n, root){
+  const kids=n.children&&n.children.length;
+  const cls = root?'node root':(kids?'node has':'node leaf');
+  return '<li'+(kids&&!root?'':'')+'><span class="'+cls+'">'+esc(n.label)+'</span>'
+   + (kids?'<ul>'+n.children.map(c=>nodeHtml(c, false)).join('')+'</ul>':'') + '</li>';
+}
+function treeHtml(t){ return t ? '<div class="tree"><ul>'+nodeHtml(t, true)+'</ul></div>' : ''; }
+document.addEventListener('click', ev=>{
+  const n=ev.target.closest('.node.has'); if(!n) return;
+  n.classList.toggle('shut'); n.parentElement.classList.toggle('shut');
+});
+
+const KEY='dsebank_v2';
+let S={scores:{}, cards:{}};
+try{const r=localStorage.getItem(KEY); if(r) S=Object.assign(S, JSON.parse(r)); }catch(e){}
+const save=()=>{try{localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}};
+
+const TABS=[['bank', 'Question bank'], ['drill', 'Drill'], ['answers', 'Answers'], ['cases', 'Cases'],
+            ['guess', 'Guesstimates'], ['puzzles', 'Puzzles'], ['sql', 'SQL'], ['behav', 'Behavioural'],
+            ['cards', 'Cards'], ['co', 'Companies'], ['prompts', 'Prompts'],
+            ['cv', 'Your CV'], ['prog', 'Progress']];
+TABS.forEach(([id, label], i)=>{
+  const b=document.createElement('button'); b.textContent=label; b.dataset.t=id;
+  if(i===0) b.className='on';
+  b.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
+    $('s-'+id).classList.add('on'); window.scrollTo(0, 0);
+    if(id==='prog') renderProgress();
+    if(location.hash.slice(1)!==id) history.replaceState(null, '', '#'+id);
+  };
+  $('nav').appendChild(b);
+});
+
+/* The tab strip runs off the edge on a narrow screen, so show an arrow while
+   there is more to the right and scroll a screenful at a time. */
+(function(){
+  const nav=$('nav'), wrap=document.querySelector('.navwrap'),
+        more=$('navmore'), less=$('navless');
+  if(!nav||!wrap||!more||!less) return;
+  const sync=()=>{
+    wrap.classList.toggle('more-r', nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8);
+    wrap.classList.toggle('more-l', nav.scrollLeft > 8);
+  };
+  const step=d=>{ nav.scrollBy({left:d*Math.round(nav.clientWidth*0.7), behavior:'smooth'}); setTimeout(sync, 420); };
+  more.onclick=()=>step(1);
+  less.onclick=()=>step(-1);
+  nav.addEventListener('scroll', sync, {passive:true});
+  addEventListener('resize', sync);
+  sync(); setTimeout(sync, 120);
+  /* keep the selected tab in view when a hash or a jump changes it */
+  window.showTab=function(id){
+    const btn=nav.querySelector('[data-t="'+id+'"]');
+    if(btn){ btn.click(); btn.scrollIntoView({block:'nearest', inline:'nearest'}); setTimeout(sync, 120); }
+  };
+})();
+
+let C=null, BANK=[];
+Promise.all([fetch('content.json').then(r=>r.json()), fetch('bank.json').then(r=>r.json())])
+  .then(([c,b])=>{C=c;BANK=b;boot();})
+  .catch(()=>{document.body.insertAdjacentHTML('afterbegin','<p class="empty">The data files did not load.</p>');});
+
+function sig(parts){ return '<div class="sig">'+parts.filter(Boolean).join('')+'</div>'; }
+function tierWord(t){ return t===1?'opener':t===2?'standard':'the ceiling'; }
+function ansSig(a){
+  return sig(['<span class="tp">'+esc(a.topic)+'</span>', '<span>'+tierWord(a.tier)+'</span>',
+   a.companies&&a.companies.length?'<span>'+esc(a.companies.slice(0, 6).join(' · '))+'</span>':'',
+   acts(a.q, a.topic)]);
+}
+/* what it is, how to use it, and the standing caution: the same shape on every
+   section, so the page never has to explain itself twice */
+function head(key){
+  const s=C.sections[key]; if(!s) return '';
+  return '<h2>'+esc(s.title)+'</h2>'
+   +'<p class="standfirst">'+esc(s.what)+'</p>'
+   +'<p class="howto"><span class="rin">How to use it. </span>'+esc(s.how)+'</p>'
+   +(key==='bank' ? '<p class="caution2"><span class="rin r">Check it. </span>'+esc(C.caution)+'</p>' : '');
+}
+function promptBlock(kind){
+  const t=C.short[kind]; if(!t) return '';
+  return '<details class="pblock"><summary>The prompt this section uses</summary><div class="body">'
+   +'<p class="muted">This is what the copy button on each question puts on your clipboard, with the '
+   +'question appended underneath.</p><pre>'+esc(t)+'</pre>'
+   +'<p class="acts"><button class="cpp" data-k="'+kind+'">copy this prompt</button></p>'
+   +'</div></details>';
+}
+document.addEventListener('click', ev=>{
+  const b=ev.target.closest('.cpp'); if(!b) return;
+  copyText(C.short[b.dataset.k]).then(
+    ()=>{b.textContent='copied'; setTimeout(()=>b.textContent='copy this prompt', 2000); },
+    ()=>{b.textContent='select the box above and copy'; setTimeout(()=>b.textContent='copy this prompt', 2800); });
+});
+/* Long prose is hard to revise out loud, so a string body is broken into short
+   paragraphs and a list body is rendered as labelled points. */
+function paras(t, words){
+  const want = words || 46;
+  const sent = String(t).split(/(?<=[.?!])\s+(?=[A-Z(])/);
+  const out = []; let buf = [], n = 0;
+  for(const x of sent){
+    buf.push(x); n += x.split(/\s+/).length;
+    if(n >= want){ out.push(buf.join(' ')); buf = []; n = 0; }
+  }
+  if(buf.length){
+    if(out.length && n < 14) out[out.length-1] += ' ' + buf.join(' ');
+    else out.push(buf.join(' '));
+  }
+  return out;
+}
+function bodyHtml(d){
+  if(Array.isArray(d)){
+    return '<ul class="pts">' + d.map(x => Array.isArray(x)
+      ? '<li><b>'+esc(x[0])+'</b> '+esc(x[1])+'</li>'
+      : '<li>'+esc(x)+'</li>').join('') + '</ul>';
+  }
+  return paras(d).map(x=>'<p>'+esc(x)+'</p>').join('');
+}
+function answerBody(a){
+  let h='<p class="lede">'+esc(a.plain)+'</p>';
+  if(a.deeper) h+=bodyHtml(a.deeper);
+  if(a.example) h+=paras(a.example,55).map(x=>'<p>'+esc(x)+'</p>').join('');
+  if(a.hook) h+='<p><span class="rin b">End on this. </span><span class="hook">'+esc(a.hook)+'</span></p>';
+  if(a.trap) h+='<p class="caution"><span class="rin r">Where people lose it. </span>'+esc(a.trap)+'</p>';
+  if(a.followups&&a.followups.length)
+    h+='<p><span class="rin">They follow up with. </span>'+a.followups.map(esc).join(' &nbsp; ·&nbsp; ')+'</p>';
+  return h;
+}
+
+/* ======================= BOOT ======================= */
+function boot(){
+  C.answers.forEach(a=>{ANSBYID[a.id]=a; });
+
+  /* ---- BANK ---- */
+  $('s-bank').innerHTML =
+   head('bank')
+  +'<div class="ctl"><input type="search" id="b-search" placeholder="Search: multicollinearity, fraud, yield curve, Amex">'
+   +'<select id="b-topic"></select><select id="b-co"></select><select id="b-src"></select>'
+   +'<select id="b-sort"><option value="freq">Most asked first</option><option value="az">A to Z</option></select></div>'
+   +'<p class="count" id="b-count"></p><div id="b-out"></div>'
+   +'<div class="more"><button class="btn ghost" id="b-more">Show another 60</button></div>';
+  fill('b-topic', C.topics, 'Every topic');
+  fill('b-co', C.bankCos, 'Every company');
+  fill('b-src', C.bankYrs, 'Every year');
+  ['b-search', 'b-topic', 'b-co', 'b-src', 'b-sort'].forEach(i=>{
+    $(i).oninput=$(i).onchange=()=>{bShown=60; renderBank(); }; });
+  $('b-more').onclick=()=>{bShown+=60; renderBank(); };
+  renderBank();
+
+  /* ---- DRILL ---- */
+  $('s-drill').innerHTML =
+   head('drill')
+   +'<div class="ctl"><select id="f-src"><option value="ans">From the worked answers</option>'
+   +'<option value="bank">From the full bank</option></select>'
+   +'<select id="f-topic"></select><select id="f-co"></select>'
+   +'<select id="f-tier"><option value="">Any level</option><option value="1">Openers</option>'
+   +'<option value="2">Standard</option><option value="3">The ceiling</option></select>'
+   +'<select id="f-time"><option value="60">60 seconds</option><option value="90" selected>90 seconds</option>'
+   +'<option value="120">2 minutes</option><option value="0">No timer</option></select>'
+   +'<button class="btn" id="draw">Next question</button>'
+   +'<button class="btn ghost" id="endses">End session</button></div>'
+   +'<p class="ses" id="ses"></p><div id="drill-out"></div>';
+  fill('f-topic', C.ansTopics, 'Every topic'); fill('f-co', C.ansCos, 'Every company');
+  $('draw').onclick=draw;
+  $('endses').onclick=endSession;
+  ['f-src', 'f-topic', 'f-co', 'f-tier'].forEach(i=>$(i).onchange=()=>{
+    const bank=$('f-src').value==='bank';
+    fill('f-topic', bank?C.topics:C.ansTopics, 'Every topic');
+    fill('f-co', bank?C.bankCos:C.ansCos, 'Every company'); draw(); });
+  draw();
+
+  /* ---- ANSWERS ---- */
+  $('s-answers').innerHTML =
+   head('answers') + promptBlock('stats')
+   +'<div class="ctl"><input type="search" id="a-search" placeholder="Search the answers">'
+   +'<select id="a-topic"></select></div><div id="answers-out"></div>';
+  fill('a-topic', C.ansTopics, 'Every topic');
+  $('a-search').oninput=$('a-topic').onchange=renderAnswers; renderAnswers();
+
+  /* ---- CASES ---- */
+  $('s-cases').innerHTML =
+   head('cases') + promptBlock('case')
+  +'<h3>Frameworks</h3><div id="fw-out"></div>'
+   +'<hr class="hr"><h3>The cases they actually set</h3>'
+   +'<div class="ctl"><select id="c-co"></select></div><div id="cases-out"></div>';
+  $('fw-out').innerHTML = C.frameworks.map(f=>
+    '<details><summary>'+esc(f.name)+'</summary><div class="body">'
+    +'<p><span class="rin">When it comes up. </span>'+esc(f.when)+'</p>'
+    + treeHtml(f.tree)
+    +'<ol class="steps">'+f.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'
+    +'<p><span class="rin">Worked through. </span>'+esc(f.example)+'</p>'
+    +'<p class="caution"><span class="rin r">Where people lose it. </span>'+esc(f.trap)+'</p>'
+    +'</div></details>').join('');
+  fill('c-co', C.caseCos, 'Every company');
+  $('c-co').onchange=renderCases; renderCases();
+
+  /* ---- GUESSTIMATES ---- */
+  $('s-guess').innerHTML =
+   head('guess') + promptBlock('guess')
+  +'<h3>How to run one</h3><ol class="steps" id="g-rules"></ol>'
+   +'<h3>The seven methods</h3><div id="g-methods"></div>'
+   +'<h3>Numbers to know cold</h3><table id="g-bench"></table>'
+   +'<h3>Standard splits</h3>'
+   +'<p class="muted">The conventional assumption set Indian casebooks use. Quote them, say they are '
+   +'conventions rather than measurements, and move on. Arguing about whether India is 68% or 72% '
+   +'rural wastes the minute you need for the structure.</p><table id="g-splits"></table>'
+   +'<h3>Worked examples</h3><div id="g-out"></div>'
+   +'<hr class="hr"><h3>Practice set</h3>'
+   +'<p class="muted">No solutions here, on purpose. Each one names the method it wants and the first move; '
+   +'the structure is the exercise, and reading someone else\u2019s arithmetic teaches you nothing. Drawn from '
+   +'the DSE transcripts, from <i>Guess-It-Matters</i> (Consulting &amp; Analytics Club, IIT Guwahati) and '
+   +'from the Guesstimate Compendium.</p><div id="g-practice"></div>';
+  $('g-rules').innerHTML = C.grules.split(/\n(?=\d\.)/).slice(1).map(x=>'<li>'+esc(x.replace(/^\d+\.\s*/, '').replace(/\s+/g, ' ').trim())+'</li>').join('');
+  $('g-methods').innerHTML = C.gmethods.map(m=>
+    '<details><summary>'+esc(m.name)+'</summary><div class="body">'
+    +'<p><span class="rin">Use it for. </span>'+esc(m.use)+'</p><p>'+esc(m.how)+'</p></div></details>').join('');
+  $('g-bench').innerHTML = '<tr><th>What</th><th>Figure</th></tr>'
+    + C.gbench.map(([k, v])=>'<tr><td>'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('');
+  $('g-splits').innerHTML = '<tr><th>Split</th><th>Use</th></tr>'
+    + C.gsplits.map(([k, v])=>'<tr><td>'+esc(k)+'</td><td>'+esc(v)+'</td></tr>').join('');
+  $('g-practice').innerHTML = '<table class="prac"><tr><th>Question</th><th>Method</th><th>First move</th></tr>'
+    + C.gpractice.map(([q, m, h])=>'<tr><td>'+esc(q)+'</td><td class="nw">'+esc(m)+'</td><td>'+esc(h)+'</td></tr>').join('')
+    + '</table>';
+  $('g-out').innerHTML = C.guess.map((g, gi)=>
+    '<details data-g="'+gi+'"><summary>'+esc(g.q)+'</summary><div class="body">'
+    + sig(['<span class="tp">'+esc(g.method)+'</span>', '<span>'+esc(g.companies.join(' · '))+'</span>', acts(g.q, 'Guesstimates')])
+    +'<p><span class="rin">Clarify first. </span>'+esc(g.clarify)+'</p>'
+    + (g.tree ? '<p class="muted">The breakdown</p>'+treeHtml(g.tree) : '')
+    +'<p><span class="rin">Methodology. </span></p>'
+    +'<ol class="steps">'+g.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'
+    +'<pre>'+esc(g.calc)+'</pre>'
+    +'<p><span class="rin b">Sanity check. </span>'+esc(g.check)+'</p>'
+    +'<p><span class="rin">Say this as your answer. </span>'+esc(g.answer)+'</p>'
+    +'<p class="muted">Follow-ups: '+g.followups.map(esc).join(' · ')+'</p>'
+    +'</div></details>').join('');
+
+  /* ---- PUZZLES ---- */
+  const pz=BANK.filter(b=>b.t==='Puzzles');
+  const pzNew = pz.filter(b=>!b.gfg);
+  const KEYP='dsebank_gfg';
+  let ticked={}; try{ticked=JSON.parse(localStorage.getItem(KEYP)||'{}'); }catch(e){}
+  $('s-puzzles').innerHTML =
+   head('puzzles') + promptBlock('puzzle')
+  +'<p class="resource"><a href="'+C.gfgUrl+'" target="_blank" rel="noopener">'
+   +'GeeksforGeeks \u00b7 Top 100 puzzles asked in interviews \u2192</a><br>'
+   +'<span class="muted">'+C.gfg.length+' puzzles, with full solutions on their site. '
+   +C.gfgCovered+' of the '+pz.length+' puzzles recorded here are on it.</span></p>'
+   +'<h3>The list <span class="muted" id="gfg-count"></span></h3>'
+   +'<ol class="gfg" id="gfg-list">'
+   + C.gfg.map((t, i)=>'<li><label><input type="checkbox" data-g="'+i+'"'
+       +(ticked[i]?' checked':'')+'> '+esc(t)+'</label></li>').join('')
+   +'</ol>'
+
+   +'<hr class="hr"><h3>Asked at DSE, not on that list ('+C.puzzles.length+' worked)</h3>'
+   +'<p class="muted">These are the ones the list leaves you short on, so they are worked in full here.</p>'
+   + C.puzzles.map(p=>'<details><summary>'+esc(p.q)+'</summary><div class="body">'
+     + sig(['<span>'+tierWord(p.tier)+'</span>', '<span>'+esc((p.companies||[]).join(' · '))+'</span>', acts(p.q, 'Puzzles')])
+     +'<p><span class="rin">Nudge. </span>'+esc(p.hint)+'</p>'
+     +'<p><span class="rin b">Solution. </span>'+esc(p.sol)+'</p></div></details>').join('')
+   +'<hr class="hr"><h3>Other puzzles from the transcripts, not on the list ('+pzNew.length+')</h3>'
+   +'<p class="muted">Mostly variants of the worked ones above. The '+C.gfgCovered+' that the '
+   +'GeeksforGeeks list already covers are not repeated here.</p>'
+   + pzNew.map((x, i)=>bqHtml(x, 'p'+i)).join('');
+
+  const gfgCount=()=>{
+    const n=Object.values(ticked).filter(Boolean).length;
+    const el=$('gfg-count'); if(el) el.textContent = n+' of '+C.gfg.length+' done';
+  };
+  gfgCount();
+  document.addEventListener('change', ev=>{
+    const c=ev.target.closest('#gfg-list input[data-g]'); if(!c) return;
+    ticked[c.dataset.g]=c.checked;
+    try{localStorage.setItem(KEYP, JSON.stringify(ticked)); }catch(e){}
+    gfgCount();
+  });
+
+  /* ---- SQL ---- */
+  const sq=BANK.filter(b=>b.t==='SQL & Tools');
+  $('s-sql').innerHTML =
+   head('sql') + promptBlock('sql')
+   + C.sql.map(s=>'<details><summary>'+esc(s.q)+'</summary><div class="body">'
+     + sig(['<span>'+tierWord(s.tier)+'</span>', '<span>'+esc((s.companies||[]).join(' · '))+'</span>', acts(s.q, 'SQL & Tools')])
+     +'<pre>'+esc(s.sol)+'</pre><p><span class="rin">Say this too. </span>'+esc(s.note)+'</p></div></details>').join('')
+   +'<hr class="hr"><h3>Every other tools question ('+sq.length+')</h3>'
+   + sq.map((x, i)=>bqHtml(x, 's'+i)).join('');
+
+  /* ---- BEHAVIOURAL ---- */
+  const hr=C.answers.filter(a=>a.topic==='Behavioural & HR');
+  const hb=BANK.filter(b=>b.t==='Behavioural & HR'||b.t==='CV & Projects');
+  $('s-behav').innerHTML =
+   head('behav') + promptBlock('behav')
+   +'<p class="howto"><span class="rin">Start here. </span>Four questions decide this round for a DSE '
+   +'profile: why corporate rather than a PhD, any gap in your record, why this company specifically, and '
+   +'whichever line on your CV you understand least well. Write all four out in full sentences before your '
+   +'first interview, then say them out loud.</p>'
+   + hr.map(a=>'<details><summary>'+esc(a.q)+'</summary><div class="body">'+ansSig(a)+answerBody(a)+'</div></details>').join('')
+   +'<hr class="hr"><h3>Every behavioural and CV question ('+hb.length+')</h3>'
+   + hb.slice(0, 450).map((x, i)=>bqHtml(x, 'h'+i)).join('');
+
+  /* ---- CARDS AND CREDIT ---- */
+  const cr=C.answers.filter(a=>/Cards|Credit|Risk/i.test(a.topic));
+  const cb=BANK.filter(b=>b.t==='Cards, Credit & Risk');
+  $('s-cards').innerHTML =
+   head('cards') + promptBlock('domain')
+   + cr.map(a=>'<details><summary>'+esc(a.q)+'</summary><div class="body">'
+       +ansSig(a)+answerBody(a)+'</div></details>').join('')
+   +'<hr class="hr"><h3>Every other question in this area ('+cb.length+')</h3>'
+   + cb.map((x, i)=>bqHtml(x, 'cr'+i)).join('');
+
+  /* ---- PROMPTS ---- */
+  $('s-prompts').innerHTML =
+   head('prompts')
+   +'<h3>The main prompt</h3>'
+   +'<p class="muted">Paste this into a new chat, attach your CV and any notes you have, and keep that chat '
+   +'open for the whole of your preparation. Then paste questions into it one at a time.</p>'
+   +'<pre id="pm">'+esc(C.master)+'</pre>'
+   +'<p class="acts"><button class="cpm">copy the main prompt</button></p>'
+   +'<hr class="hr"><h3>Short prompts, one per kind of question</h3>'
+   +'<p class="muted">These are what the copy button on each question uses. Each one puts the prompt and the '
+   +'question on your clipboard together, so you can paste into any assistant without setting anything up '
+   +'first.</p>'
+   + C.porder.map(k=>'<details><summary>'+esc(C.plabels[k])+'</summary><div class="body">'
+       +'<pre>'+esc(C.short[k])+'</pre>'
+       +'<p class="acts"><button class="cpp" data-k="'+k+'">copy this prompt</button></p>'
+       +'</div></details>').join('');
+  document.querySelectorAll('.cpm').forEach(b=>b.onclick=()=>copyText(C.master).then(
+    ()=>{b.textContent='copied'; setTimeout(()=>b.textContent='copy the main prompt', 2000); },
+    ()=>{b.textContent='select the box above and copy'; setTimeout(()=>b.textContent='copy the main prompt', 2800); }));
+
+  /* ---- COMPANIES ---- */
+  $('s-co').innerHTML =
+   head('co')
+   + C.companies.map(c=>'<details><summary>'+esc(c.name)+'</summary><div class="body">'
+     + sig(['<span class="tp">'+esc(c.cluster)+'</span>', '<span>'+esc(c.data)+'</span>'])
+     +'<p><span class="rin">Rounds. </span>'+esc(c.rounds)+'</p>'
+     +'<p><span class="rin">What they ask. </span>'+esc(c.focus)+'</p>'
+     +'<p><span class="rin b">Steer towards. </span>'+esc(c.hooks)+'</p>'
+     +'<p class="caution"><span class="rin r">Watch for. </span>'+esc(c.watch)+'</p></div></details>').join('');
+
+  $('s-cv').innerHTML = CVHTML; setTimeout(wireCV, 0);
+
+  /* ---- PROGRESS ---- */
+  $('s-prog').innerHTML =
+   head('prog')
+   +'<p class="muted">Kept in this browser only, from your own marking.</p>'
+   +'<table id="stat"></table><h3>By topic</h3><table id="bytopic"></table>'
+   +'<h3>Still failing</h3><div id="weak"></div>'
+   +'<hr class="hr"><p><button class="btn ghost" id="reset">Clear everything</button></p>';
+  let armed=false;
+  $('reset').onclick=()=>{const r=$('reset');
+    if(!armed){armed=true; r.textContent='Tap again to confirm'; setTimeout(()=>{armed=false; r.textContent='Clear everything'; }, 4000); return; }
+    S={scores:{}, cards:{}}; save(); armed=false; r.textContent='Clear everything'; renderProgress(); };
+
+  const h=location.hash.slice(1);
+  const tb=[...document.querySelectorAll('nav button')].find(b=>b.dataset.t===h);
+  if(tb) tb.click();
+}
+
+function fill(sel, items, all){
+  $(sel).innerHTML='<option value="">'+all+'</option>'+items.map(i=>'<option>'+esc(i)+'</option>').join('');
+}
+
+/* ---- bank ---- */
+let bShown=60;
+const ANSBYID={};
+function bqHtml(b, i){
+  const a = b.a ? ANSBYID[b.a] : null;
+  const uid = 'bq'+(i==null?Math.floor(Math.random()*1e9):i)+'_'+(b.a||'x');
+  return '<div class="item"><p class="qt">'+esc(b.q)+'</p>'
+   + sig(['<span class="tp">'+esc(b.t)+'</span>',
+          b.n>=3?'<span class="hot">asked '+b.n+' times</span>':(b.n===2?'<span>asked twice</span>':''),
+          b.co.length?'<span>'+esc(b.co.slice(0, 4).join(' · '))+'</span>':'',
+          b.yr&&b.yr.length?'<span>'+esc(b.yr.join(', '))+'</span>':'',
+          a?'<button class="ansopen" data-a="'+esc(b.a)+'" data-u="'+uid+'">read the answer</button>':'',
+          acts(b.q, b.t)])
+   + '<div id="'+uid+'"></div></div>';
+}
+document.addEventListener('click', ev=>{
+  const b=ev.target.closest('.ansopen'); if(!b) return;
+  const box=document.getElementById(b.dataset.u); if(!box) return;
+  if(box.innerHTML){ box.innerHTML=''; b.textContent='read the answer'; return; }
+  const a=ANSBYID[b.dataset.a]; if(!a) return;
+  box.innerHTML='<div class="ansblock">'+(a.q!==b.closest('.item').querySelector('.qt').textContent
+      ? '<p class="muted">Answered under: '+esc(a.q)+'</p>' : '')+answerBody(a)+'</div>';
+  b.textContent='hide the answer';
+});
+function bankFiltered(){
+  const q=$('b-search').value.toLowerCase().trim(), t=$('b-topic').value,
+        co=$('b-co').value, sr=$('b-src').value;
+  let r=BANK.filter(b=>(!t||b.t===t)&&(!co||b.co.includes(co))&&(!sr||(b.yr||[]).includes(sr))
+        &&(!q||b.q.toLowerCase().includes(q)));
+  return $('b-sort').value==='az' ? r.slice().sort((a, b)=>a.q.localeCompare(b.q))
+                                  : r.slice().sort((a, b)=>b.n-a.n||a.q.localeCompare(b.q));
+}
+function renderBank(){
+  const r=bankFiltered();
+  $('b-count').textContent = r.length.toLocaleString()+' match, showing '+Math.min(bShown, r.length);
+  $('b-out').innerHTML = r.length ? r.slice(0, bShown).map((x, i)=>bqHtml(x, i)).join('') : '<p class="empty">Nothing matches.</p>';
+  $('b-more').style.display = bShown<r.length ? '' : 'none';
+}
+
+/* ---- cases ---- */
+function renderCases(){
+  const co=$('c-co').value;
+  const list=C.cocases.filter(c=>!co||c.co===co);
+  const byfw={}; C.frameworks.forEach(f=>byfw[f.id]=f.name);
+  $('cases-out').innerHTML = list.length ? list.map(c=>
+   '<details><summary>'+esc(c.q)+'</summary><div class="body">'
+   + sig(['<span class="tp">'+esc(c.co)+'</span>', '<span>'+esc(byfw[c.fw]||'')+'</span>', acts(c.q, 'Cases')])
+   +'<p class="lede">'+esc(c.open)+'</p><p>'+esc(c.body)+'</p>'
+   +'<p><span class="rin b">What they are testing. </span>'+esc(c.testing)+'</p>'
+   +'<p class="caution"><span class="rin r">Where people lose it. </span>'+esc(c.trap)+'</p>'
+   +'</div></details>').join('') : '<p class="empty">No cases recorded for that company.</p>';
+}
+
+/* ---- drill ---- */
+let cur=null, curBank=false, tmr=null, left=90;
+function pool(){
+  const bank=$('f-src').value==='bank', t=$('f-topic').value, c=$('f-co').value, k=$('f-tier').value;
+  if(bank) return BANK.filter(b=>(!t||b.t===t)&&(!c||b.co.includes(c)));
+  return C.answers.filter(a=>(!t||a.topic===t)&&(!k||String(a.tier)===k)
+    &&(!c||(a.companies||[]).includes(c)||(a.companies||[]).includes('all')));
+}
+const keyOf=x=>x.id||('b:'+x.q.slice(0, 60));
+function weightOf(x){const s=S.scores[keyOf(x)]; return !s?3:(s.last==='bad'?6:s.last==='mid'?4:1); }
+function draw(){
+  curBank=$('f-src').value==='bank';
+  const p=pool();
+  if(!p.length){$('drill-out').innerHTML='<p class="empty">Nothing matches those filters.</p>'; return; }
+  const w=p.map(weightOf), tot=w.reduce((a, b)=>a+b, 0);
+  let r=Math.random()*tot, i=0; while(i<w.length-1&&r>w[i]){r-=w[i]; i++; }
+  cur=p[i]; renderDrill();
+}
+/* A session keeps a running tally, the reveal comes in two stages so a nudge is
+   available before the full answer, and a follow-up can be pushed as the next
+   question the way an interviewer would. */
+let asked=0, ses={good:0, mid:0, bad:0}, queued=false;
+function sesLine(){
+  const el=$('ses'); if(!el) return;
+  const n=ses.good+ses.mid+ses.bad;
+  el.textContent = n
+    ? ('This session: '+n+' answered. '+ses.good+' solid, '+ses.mid+' shaky, '+ses.bad+' failed.')
+    : 'Answer out loud. Mark yourself when you stop talking, not while you are still thinking.';
+}
+function endSession(){
+  const n=ses.good+ses.mid+ses.bad;
+  if(!n){ sesLine(); return; }
+  $('drill-out').innerHTML='<div class="sesend"><p class="drillq">Session over: '+n+' questions.</p>'
+   +'<p>'+ses.good+' solid, '+ses.mid+' shaky, '+ses.bad+' failed. '
+   +(ses.bad ? 'The failed ones are now weighted to come back about six times as often as the rest.'
+             : 'Nothing failed, so widen the filters or move up a level.')+'</p>'
+   +'<p class="muted">Progress has the picture across all your sessions.</p></div>';
+  ses={good:0, mid:0, bad:0}; sesLine();
+}
+function firstBeat(a){
+  if(a.plain) return a.plain.split(/(?<=[.?!])\s/)[0];
+  return 'Say what it is in one plain sentence before anything else.';
+}
+function renderDrill(){
+  const a=cur, q=a.q;
+  const secs=parseInt(($('f-time')&&$('f-time').value)||'90', 10);
+  sesLine();
+  $('drill-out').innerHTML =
+   (curBank ? sig(['<span class="tp">'+esc(a.t)+'</span>',
+       a.n>=3?'<span class="hot">asked '+a.n+' times</span>':'',
+       a.co&&a.co.length?'<span>'+esc(a.co.slice(0, 4).join(' · '))+'</span>':'', acts(q, a.t||a.topic)]) : ansSig(a))
+   +(queued?'<p class="followon">They follow up with</p>':'')
+   +'<p class="drillq">'+esc(q)+'</p>'
+   +'<div class="clock" id="clock">'
+   +(secs?'<b id="tnum">'+secs+'</b><button class="btn ghost" id="go">Start</button>':'')
+   +(curBank?'':'<button class="btn ghost" id="nudge">Nudge me</button>'
+              +'<button class="btn ghost" id="rev">Show the answer</button>')
+   +'<span class="muted">Out loud. Plain sentence, mechanism, example, close.</span></div>'
+   +'<div id="revbox"></div>'
+   +'<div class="check"><b>Mark yourself against this</b>'
+   +'<span>Opened without a formula</span><span>Gave something concrete</span>'
+   +'<span>Finished rather than trailed off</span><span>A VP could have followed it</span></div>'
+   +'<div class="mark"><button class="g" data-s="good">Nailed it</button>'
+   +'<button data-s="mid">Shaky</button><button class="b" data-s="bad">Failed</button>'
+   +'<button data-s="skip">Skip</button></div>';
+  queued=false;
+  if($('go')) $('go').onclick=()=>startTimer(secs);
+  if($('nudge')) $('nudge').onclick=()=>{
+    $('revbox').innerHTML='<div class="nudge"><span class="rin">Open with something like. </span>'
+      +esc(firstBeat(cur))+'</div>';
+  };
+  if($('rev')) $('rev').onclick=()=>{
+    let h='<div class="body" style="padding-left:0">'+answerBody(cur)+'</div>';
+    if(cur.followups && cur.followups.length)
+      h+='<div class="mark"><button class="btn ghost" id="pushfu">Take the follow-up</button></div>';
+    $('revbox').innerHTML=h;
+    if($('pushfu')) $('pushfu').onclick=()=>{
+      const f=cur.followups[Math.floor(Math.random()*cur.followups.length)];
+      queued=true; cur=Object.assign({}, cur, {q:f, plain:'', followups:[]}); renderDrill();
+    };
+  };
+  document.querySelectorAll('.mark button[data-s]').forEach(b=>b.onclick=()=>{
+    const v=b.dataset.s;
+    if(v!=='skip'){const k=keyOf(cur), sc=S.scores[k]||{good:0, mid:0, bad:0, n:0};
+      sc[v]=(sc[v]||0)+1; sc.n=(sc.n||0)+1; sc.last=v; sc.topic=cur.topic||cur.t; sc.q=cur.q; S.scores[k]=sc; save();
+      ses[v]=(ses[v]||0)+1; }
+    stopTimer(); draw();
+  });
+}
+function startTimer(secs){stopTimer(); left=secs||90;
+  const n=$('tnum');
+  tmr=setInterval(()=>{left--; if(n)n.textContent=left;
+    if(left<=0){stopTimer(); if(n)n.textContent='0'; $('clock')&&$('clock').classList.add('over'); }}, 1000); }
+function stopTimer(){if(tmr){clearInterval(tmr); tmr=null; }}
+
+/* ---- answers ---- */
+function renderAnswers(){
+  const q=$('a-search').value.toLowerCase().trim(), t=$('a-topic').value;
+  const list=C.answers.filter(a=>(!t||a.topic===t)&&(!q||
+    (a.q+' '+a.plain+' '+(Array.isArray(a.deeper)?a.deeper.flat().join(' '):(a.deeper||''))+' '+a.topic).toLowerCase().includes(q)));
+  $('answers-out').innerHTML = list.length
+   ? list.map(a=>'<details><summary>'+esc(a.q)+'</summary><div class="body">'+ansSig(a)+answerBody(a)+'</div></details>').join('')
+   : '<p class="empty">Nothing matches.</p>';
+}
+
+/* ---- progress ---- */
+function renderProgress(){
+  const sc=Object.values(S.scores);
+  const n=sc.reduce((a, s)=>a+(s.n||0), 0), good=sc.reduce((a, s)=>a+(s.good||0), 0),
+        bad=sc.reduce((a, s)=>a+(s.bad||0), 0);
+  $('stat').innerHTML='<tr><td>Questions drilled</td><td class="num">'+n+'</td></tr>'
+   +'<tr><td>Nailed on the last attempt</td><td class="num">'+(n?Math.round(good*100/n):0)+'%</td></tr>'
+   +'<tr><td>Failed and re-queued</td><td class="num">'+bad+'</td></tr>'
+   +'<tr><td>Still shaky</td><td class="num">'+sc.filter(s=>s.last==='mid').length+'</td></tr>';
+  const byT={};
+  sc.forEach(s=>{if(!s.topic)return; byT[s.topic]=byT[s.topic]||{seen:0, good:0};
+    byT[s.topic].seen++; if(s.last==='good')byT[s.topic].good++; });
+  const rows=Object.entries(byT).sort((a, b)=>b[1].seen-a[1].seen);
+  $('bytopic').innerHTML = rows.length
+   ? '<tr><th>Topic</th><th>Solid</th><th>Seen</th></tr>'+rows.map(([t, v])=>
+     '<tr><td>'+esc(t)+'</td><td class="num">'+v.good+'</td><td class="num">'+v.seen+'</td></tr>').join('')
+   : '<tr><td class="muted">Nothing drilled yet.</td></tr>';
+  const weak=sc.filter(s=>s.last==='bad'||s.last==='mid');
+  $('weak').innerHTML = weak.length
+   ? weak.map(s=>'<div class="item"><p class="qt">'+esc(s.q)+'</p>'
+      + sig(['<span class="'+(s.last==='bad'?'hot':'')+'">'+(s.last==='bad'?'failed':'shaky')+'</span>', acts(s.q, s.t||'')])+'</div>').join('')
+   : '<p class="muted">Nothing outstanding. Drill more to find the gaps.</p>';
+}
+</script>
+<script>const CVHTML = "\n<h2>Your CV</h2>\n<p class=\"standfirst\">A prompt for working through your own CV line by line with an assistant, and what\npanels do with a CV once they have it. Every panel spends a large share of the interview here, and several\nspent all of it. It is also the only part nobody can prepare for you.</p>\n<p class=\"howto\"><span class=\"rin\">How to use it. </span>Paste the prompt below into a chat with your own CV\nattached, and work through <b>one line at a time</b> rather than pasting the whole CV and asking for\neverything at once. The answers are much better that way, and you will actually read them.</p>\n\n<h3>The prompt</h3>\n<pre id=\"cvprompt\">Act as an interview coach, subject expert and mock interviewer for credit, data, risk and consulting roles at banks, card networks and consulting firms hiring on campus in India.\n\nABOUT ME\nI am an MA Economics student at the Delhi School of Economics, interviewing for analyst roles in credit, data, risk and strategy. My CV is attached. [Add: which companies, which role, your coding level, and anything the CV does not show.]\n\nWHAT I WANT\nWork through my CV line by line and prepare me to defend every word of it.\n\nFor EACH bullet point, give me:\n1. The 5 to 8 questions a panel is most likely to ask about it, from the obvious opener to the hardest follow-up.\n2. For each, a model answer written the way I should SAY it out loud: one plain sentence a non-technical VP could repeat, then the mechanism in ordinary words, then a concrete example, then the result or number, then a one-line hook that invites a follow-up I would want.\n3. The trap in that question: where candidates over-claim, where the method is weak, where a number will not survive scrutiny.\n4. The honest limitation of that work, phrased so I can volunteer it before the panel finds it.\n\nTHEN, ACROSS THE WHOLE CV\n- My three or four strongest claims, and the evidence for each.\n- A 90-second \"walk me through your CV\" answer that plants two or three of them as open doors.\n- Every structural question my profile invites (gap years, grades, why corporate and not a PhD, why this function, missing internships, tools marked \"basic\"), with an answer that is honest and not apologetic.\n- Which lines are weak, vague or risky, and what I should rewrite or remove.\n\nHOW TO ANSWER\nConceptual, mathematical and intuitive, no code. [Change this if you do code.] Interview-oriented, not exam-style. Spoken English, structured, concise. Explain how to think, not just the conclusion. Always flag the common follow-up and the common mistake. Give me the framework where one exists.\n\nStart by listing the bullets you will work through, then do the first one and wait for me to say continue.</pre>\n<p class=\"acts\" style=\"margin:0 0 26px\">\n<button id=\"cv-copy\">copy the prompt</button></p>\n\n<h3>Then, in the same chat</h3>\n<ul class=\"plain\">\n<li>Now interview me on my CV only. One question at a time, no feedback until I say report. Follow up on\nwhatever is weakest in each answer.</li>\n<li>Rewrite my three weakest CV bullets so each survives three follow-ups. Keep every number true.</li>\n<li>For my strongest project, write the thirty-second version, the ninety-second version and the five-minute\nversion.</li>\n<li>What is the single question about my CV I am least able to answer? Ask me it.</li>\n<li>Give me my \"why corporate and not a PhD\" answer using only things on my CV, then the follow-up a\nsceptical panel would ask.</li>\n</ul>\n\n<h3>What a panel does with a CV</h3>\n<p>Taken from what panels actually did, not from general advice.</p>\n<p><span class=\"rin\">Every number is a question.</span> Any figure you wrote, a percentage, a sample size,\nan improvement, an R-squared, will be asked about. If you cannot reconstruct how you got it, take it off\nthe CV.</p>\n<p><span class=\"rin\">Every method is three questions.</span> Why that method, what it assumes, what you\nwould do differently. \"Which CLRM assumptions did your project violate and how did you fix them\" appears\nalmost verbatim at Wells Fargo, IDFC and UBS. \"Would time-series modelling have suited your project better?\"\nis IDFC. \"Why did you choose this model?\" is TransUnion.</p>\n<p><span class=\"rin\">Every tool is a live test.</span> Writing \"basic\" next to Python or SQL lowers the\ndifficulty of the question. It does not remove it. One candidate who wrote \"beginner in R\" was asked which\npackages they had installed.</p>\n<p><span class=\"rin\">Every society role is a behavioural question.</span> Team size, what went wrong, what\nyou changed. Have one specific instance per role, with an outcome.</p>\n<p><span class=\"rin\">Anything unusual is the icebreaker.</span> A sport, an art, an odd elective, a strange\nword in a project title. One candidate was asked the meaning of a Greek word in their own project name;\nanother about the playwright listed under hobbies.</p>\n<p><span class=\"rin\">The CV sets the trajectory.</span> Again and again, the projects on the CV\n\"directed the trajectory of my interview\". What you put on the page decides most of what you are asked,\nwhich makes it the cheapest thing to control.</p>\n\n<h3>Three tests before you walk in</h3>\n<p><span class=\"rin\">The one-line test.</span> For every line on your CV, write one sentence you would say\nif asked about it. A line with no sentence should not be on the CV.</p>\n<p><span class=\"rin\">The ninety-second test.</span> Your longest project answer must fit in ninety seconds\nwith the result first. Time it.</p>\n<p><span class=\"rin\">The what-I-would-change test.</span> For each project, one honest limitation and the\nfix. Volunteering it is far stronger than having it found, and being able to say what your own analysis\ncould not establish is one of the few things these panels reward out loud.</p>\n"; </script>
+<script>
+function wireCV(){
+  const p=document.getElementById('cvprompt'); if(!p) return;
+  const raw=p.textContent;
+  const b=document.getElementById('cv-copy');
+  if(b) b.onclick=()=>copyText(raw).then(
+    ()=>{b.textContent='copied'; setTimeout(()=>b.textContent='copy the prompt', 2000); },
+    ()=>{b.textContent='select the box above and copy'; setTimeout(()=>b.textContent='copy the prompt', 2800); });
+}
+</script>
+</body></html>
